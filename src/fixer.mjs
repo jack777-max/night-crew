@@ -57,11 +57,10 @@ export function extractAuthoredFile(output, path) {
 
 export function fixReadmeDrift() {
   const startedAt = new Date().toISOString();
-  logFix({ event: "fix_started", branch: BRANCH, target: ALLOWED_PATH });
-
   const existing = git(["branch", "--list", BRANCH]).stdout.trim();
   const checkout = existing ? git(["checkout", BRANCH]) : git(["checkout", "-b", BRANCH]);
   if (checkout.status !== 0) throw new Error(`checkout failed: ${checkout.stderr}`);
+  logFix({ event: "fix_started", branch: BRANCH, target: ALLOWED_PATH });
 
   const readme = readFileSync(join(ROOT, ALLOWED_PATH), "utf8");
   const prompt =
