@@ -129,7 +129,7 @@ export function createCrew({ modelId, provider, recordPass, onEvent }) {
     onEvent,
   });
 
-  const workflow = defineWorkflow({
+  const { workflow } = defineWorkflow({
     id: "night-crew-pass",
     name: "Night Crew pass",
     steps: [

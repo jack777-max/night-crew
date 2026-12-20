@@ -148,14 +148,14 @@ async function runShift(shiftId, { resume }) {
       : null;
     try {
       let result;
-      if (saved && saved.passIndex === currentPass.index && saved.checkpoint?.phase !== "completed") {
+      if (saved && saved.passIndex === currentPass.index && saved.checkpoint?.phase !== "finished") {
         logEvent(shiftId, { event: "pass_resuming_from_checkpoint", index: currentPass.index, completed: saved.checkpoint.completedNodeIds, next: saved.checkpoint.nextNodeIds });
         result = await runner.resume(workflow, { input: saved.checkpoint.state.input }, { checkpoint: saved.checkpoint });
       } else {
         result = await runner.run(workflow, { input: entry });
       }
       logEvent(shiftId, { event: "pass_finished", index: currentPass.index, package: entry.package, status: result.status });
-      if (result.status !== "completed") {
+      if (result.status !== "succeeded") {
         throw new Error(`workflow status ${result.status}`);
       }
     } catch (error) {
