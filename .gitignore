@@ -1,0 +1,4 @@
+node_modules/
+runs/*.checkpoint.json
+runs/*.tmp
+.env

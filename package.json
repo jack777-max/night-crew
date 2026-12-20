@@ -1,0 +1,20 @@
+{
+  "name": "night-crew",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Night Crew: Omega agents that audit dependency and repo health overnight and leave a verified morning report",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "shift": "node src/shift.mjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.3",
+    "@future-agi/omega-memory": "^1.8.3",
+    "@future-agi/omega-sdk": "^1.8.3"
+  }
+}

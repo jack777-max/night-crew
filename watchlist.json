@@ -1,0 +1,15 @@
+[
+  { "package": "express", "repo": "expressjs/express" },
+  { "package": "request", "repo": "request/request" },
+  { "package": "lodash", "repo": "lodash/lodash" },
+  { "package": "moment", "repo": "moment/moment" },
+  { "package": "axios", "repo": "axios/axios" },
+  { "package": "chalk", "repo": "chalk/chalk" },
+  { "package": "commander", "repo": "tj/commander.js" },
+  { "package": "debug", "repo": "debug-js/debug" },
+  { "package": "uuid", "repo": "uuidjs/uuid" },
+  { "package": "semver", "repo": "npm/node-semver" },
+  { "package": "zod", "repo": "colinhacks/zod" },
+  { "package": "node-fetch", "repo": "node-fetch/node-fetch" },
+  { "package": "@future-agi/omega-core", "repo": "future-agi/omega" }
+]
