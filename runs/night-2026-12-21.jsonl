@@ -1,0 +1,8 @@
+{"ts":"2026-12-20T17:14:29.524Z","shiftId":"night-2026-12-21","event":"shift_started","model":"ollama:qwen2.5-coder:3b","watchlistSize":13,"passIntervalMs":1800000,"minShiftMs":21600000}
+{"ts":"2026-12-20T17:14:29.552Z","shiftId":"night-2026-12-21","event":"pass_started","index":0,"package":"express","repo":"expressjs/express"}
+{"ts":"2026-12-20T17:14:29.653Z","shiftId":"night-2026-12-21","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout"]}
+{"ts":"2026-12-20T17:14:38.542Z","shiftId":"night-2026-12-21","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":1,"completed":["input","scout"],"next":["analyst"]}
+{"ts":"2026-12-20T17:16:39.232Z","shiftId":"night-2026-12-21","event":"checkpoint","passIndex":0,"phase":"failed","superstep":2,"completed":["input","scout"],"next":[]}
+{"ts":"2026-12-20T17:16:39.247Z","shiftId":"night-2026-12-21","event":"pass_finished","index":0,"package":"express","status":"failed"}
+{"ts":"2026-12-20T17:16:39.251Z","shiftId":"night-2026-12-21","event":"pass_failed","index":0,"package":"express","error":"workflow status failed"}
+{"ts":"2026-12-20T17:16:39.253Z","shiftId":"night-2026-12-21","event":"sleeping_until_next_pass","waitMs":1800000,"nextIndex":1}

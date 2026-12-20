@@ -139,11 +139,13 @@ export function createCrew({ modelId, provider, recordPass, onEvent }) {
         retry: { maxAttempts: 2, backoffMs: 5000 },
       }),
       agentStep("analyst", analystSpec(modelId), {
+        config: { timeout: { runMs: 1_800_000, idleMs: 900_000 } },
         input:
           "Evidence for tonight's pass:\n{{nodes.scout.content.evidenceSummary}}\n\n" +
           "Write the analyst note now.",
       }),
       agentStep("verifier", verifierSpec(modelId), {
+        config: { timeout: { runMs: 1_800_000, idleMs: 900_000 } },
         input:
           "Evidence:\n{{nodes.scout.content.evidenceSummary}}\n\n" +
           "Analyst note:\n{{nodes.analyst.content}}\n\nVerify the note now.",

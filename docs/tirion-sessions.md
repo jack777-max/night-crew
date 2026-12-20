@@ -9,7 +9,7 @@ is disclosed rather than hidden.
 
 | # | Date (UTC) | Session | Task | Outcome | Reviewer fixes |
 |---|-----------|---------|------|---------|----------------|
-| 1 | 2026-12-20 17:01 | sess_1f22d645c9eae4d9 | Write src/scout.mjs evidence collector | running at time of writing; result reviewed and adopted or rejected on evidence | pending |
+| 1 | 2026-12-20 17:01 | sess_1f22d645c9eae4d9 | Write src/scout.mjs evidence collector | completed in 17m09s, 10396 in / 1080 out tokens, $0.00, but no tool calls: draft printed as text (docs/tirion-drafts/). Draft rejected: imported node-fetch against instructions, invalid fetch timeout option, wrong OSV field, missing evidence fields | orchestrator scout.mjs kept; draft kept as evidence |
 
 Orchestration code (Omega workflow, shift runner, deterministic findings,
 morning report, fixer loop, tests) was written by the coordinating agent while

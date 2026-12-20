@@ -156,7 +156,10 @@ async function runShift(shiftId, { resume }) {
       }
       logEvent(shiftId, { event: "pass_finished", index: currentPass.index, package: entry.package, status: result.status });
       if (result.status !== "succeeded") {
-        throw new Error(`workflow status ${result.status}`);
+        const stepErrors = (result.steps ?? [])
+          .filter((step) => step.error)
+          .map((step) => `${step.nodeId}: ${JSON.stringify(step.error).slice(0, 400)}`);
+        throw new Error(`workflow status ${result.status}; ${stepErrors.join(" | ") || "no step error recorded"}`);
       }
     } catch (error) {
       logEvent(shiftId, { event: "pass_failed", index: currentPass.index, package: entry.package, error: String(error?.message ?? error) });
