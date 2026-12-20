@@ -10,7 +10,7 @@
   },
   "scripts": {
     "shift": "node src/shift.mjs",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "dependencies": {
     "@future-agi/omega-core": "^1.8.3",
