@@ -18,3 +18,4 @@ Tirion remains in the loop where it matters most for trust: it writes code
 changes (see src/fixer.mjs), and nothing it writes merges without tests and
 the SonarQube quality gate.
 | 2 | 2026-12-20 17:22 | fixer loop | Fix sample-service README drift on branch | Tirion printed a read_slice tool call as JSON text, made no edit; fixer correctly rejected no-change and returned to main | fixer v2: prompt carries file content, crew applies Tirion-authored write_file payload verbatim, allowlist + tests still decide |
+| 3 | 2026-12-20 17:41 | fixer loop v2 | Fix README drift, prompt carries file content | Tirion authored a truncated README that still said npm run demo; adapter extraction also broke on nested code fences. No edit landed | extractor fixed to brace-span parsing; plausibility guard added: authored content must contain demo:local, must not keep bare demo, must keep 80% of file |

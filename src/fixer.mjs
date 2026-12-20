@@ -42,8 +42,10 @@ function git(args) {
 
 /** Extract a printed write_file payload for `path` from Tirion output text. */
 export function extractAuthoredFile(output, path) {
-  const blocks = [...output.matchAll(/```(?:json)?\s*([\s\S]*?)```/g)].map((m) => m[1]);
-  for (const block of [...blocks, output]) {
+  const first = output.indexOf("{");
+  const last = output.lastIndexOf("}");
+  const candidates = first >= 0 && last > first ? [output.slice(first, last + 1), output] : [output];
+  for (const block of candidates) {
     try {
       const parsed = JSON.parse(block.trim());
       const args = parsed.arguments ?? parsed;
@@ -86,7 +88,14 @@ export function fixReadmeDrift() {
   const nativeChanged = git(["status", "--porcelain", "--", "sample-service"]).stdout.trim();
   if (!nativeChanged) {
     const authored = extractAuthoredFile(tirion.stdout, ALLOWED_PATH);
-    if (authored !== null) {
+    const plausible = authored !== null
+      && authored.includes("npm run demo:local")
+      && !/npm run demo(?!:)/.test(authored)
+      && authored.length >= readme.length * 0.8;
+    if (authored !== null && !plausible) {
+      logFix({ event: "tirion_authored_rejected", reason: "content does not fix the drift or truncates the README", bytes: authored.length });
+    }
+    if (plausible) {
       writeFileSync(join(ROOT, ALLOWED_PATH), authored);
       logFix({ event: "tirion_authored_applied", path: ALLOWED_PATH, bytes: authored.length });
     }
