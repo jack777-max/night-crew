@@ -17,3 +17,4 @@ Tirion sessions run, so the 6-hour unattended shift could start the same night.
 Tirion remains in the loop where it matters most for trust: it writes code
 changes (see src/fixer.mjs), and nothing it writes merges without tests and
 the SonarQube quality gate.
+| 2 | 2026-12-20 17:22 | fixer loop | Fix sample-service README drift on branch | Tirion printed a read_slice tool call as JSON text, made no edit; fixer correctly rejected no-change and returned to main | fixer v2: prompt carries file content, crew applies Tirion-authored write_file payload verbatim, allowlist + tests still decide |

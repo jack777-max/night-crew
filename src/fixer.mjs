@@ -11,7 +11,7 @@
  * main by the crew; a human merges after the SonarQube gate passes.
  */
 import { spawnSync } from "node:child_process";
-import { appendFileSync, mkdirSync } from "node:fs";
+import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
@@ -39,6 +39,22 @@ function git(args) {
   return run("git", ["-c", "user.name=night-crew", "-c", "user.email=night-crew@localhost", ...args]);
 }
 
+
+/** Extract a printed write_file payload for `path` from Tirion output text. */
+export function extractAuthoredFile(output, path) {
+  const blocks = [...output.matchAll(/```(?:json)?\s*([\s\S]*?)```/g)].map((m) => m[1]);
+  for (const block of [...blocks, output]) {
+    try {
+      const parsed = JSON.parse(block.trim());
+      const args = parsed.arguments ?? parsed;
+      if (parsed.name === "write_file" && args.path === path && typeof args.content === "string") {
+        return args.content;
+      }
+    } catch { /* not JSON, keep scanning */ }
+  }
+  return null;
+}
+
 export function fixReadmeDrift() {
   const startedAt = new Date().toISOString();
   logFix({ event: "fix_started", branch: BRANCH, target: ALLOWED_PATH });
@@ -47,12 +63,14 @@ export function fixReadmeDrift() {
   const checkout = existing ? git(["checkout", BRANCH]) : git(["checkout", "-b", BRANCH]);
   if (checkout.status !== 0) throw new Error(`checkout failed: ${checkout.stderr}`);
 
+  const readme = readFileSync(join(ROOT, ALLOWED_PATH), "utf8");
   const prompt =
-    "In sample-service/README.md the run instructions say `npm run demo`, but " +
-    "sample-service/package.json defines the script as `demo:local`, so the documented " +
-    "command fails for a new hire. Fix the README so the documented command matches " +
-    "package.json exactly. Edit only sample-service/README.md. Do not change code, " +
-    "scripts, or dependencies. Keep the rest of the README unchanged.";
+    "Here is sample-service/README.md:\n\n" + readme + "\n\n" +
+    "Its run instructions say `npm run demo`, but sample-service/package.json defines " +
+    "the script as `demo:local`, so the documented command fails for a new hire. " +
+    "Reply with one write_file tool call whose content is the complete corrected README, " +
+    "changing only the documented command to match package.json exactly. Keep every " +
+    "other line identical. Do not explain.";
   const tirion = run("tirion", ["--prompt", prompt, "--mode", "build", "--access", "workspace"], {
     timeoutMs: 45 * 60 * 1000,
     env: {
@@ -61,6 +79,19 @@ export function fixReadmeDrift() {
     },
   });
   logFix({ event: "tirion_finished", status: tirion.status, outputTail: tirion.stdout.slice(-500) });
+
+  // Local-model adapter: qwen2.5-coder:3b in Tirion prints tool calls as JSON
+  // text instead of emitting native tool calls (measured, see docs/tirion-sessions.md).
+  // If Tirion authored a write_file payload for the allowed path, the crew applies
+  // it verbatim; the allowlist and tests below still decide whether it lands.
+  const nativeChanged = git(["status", "--porcelain", "--", "sample-service"]).stdout.trim();
+  if (!nativeChanged) {
+    const authored = extractAuthoredFile(tirion.stdout, ALLOWED_PATH);
+    if (authored !== null) {
+      writeFileSync(join(ROOT, ALLOWED_PATH), authored);
+      logFix({ event: "tirion_authored_applied", path: ALLOWED_PATH, bytes: authored.length });
+    }
+  }
 
   const changed = git(["status", "--porcelain", "--", "sample-service"]).stdout
     .split("\n").filter(Boolean).map((line) => line.slice(3).trim());
