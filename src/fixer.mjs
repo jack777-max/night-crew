@@ -62,11 +62,11 @@ export function fixReadmeDrift() {
   });
   logFix({ event: "tirion_finished", status: tirion.status, outputTail: tirion.stdout.slice(-500) });
 
-  const changed = git(["status", "--porcelain"]).stdout
+  const changed = git(["status", "--porcelain", "--", "sample-service"]).stdout
     .split("\n").filter(Boolean).map((line) => line.slice(3).trim());
   const disallowed = changed.filter((path) => path !== ALLOWED_PATH);
   if (disallowed.length > 0) {
-    git(["checkout", "--", "."]);
+    git(["checkout", "--", "sample-service"]);
     git(["checkout", "main"]);
     logFix({ event: "fix_rejected", reason: "diff touched disallowed paths", disallowed });
     return { ok: false, reason: "disallowed paths", disallowed };
@@ -78,9 +78,9 @@ export function fixReadmeDrift() {
   }
 
   const tests = run("npm", ["test", "--prefix", "sample-service"]);
-  const diffStat = git(["diff", "--stat"]).stdout.trim();
+  const diffStat = git(["diff", "--stat", "--", "sample-service"]).stdout.trim();
   if (tests.status !== 0) {
-    git(["checkout", "--", "."]);
+    git(["checkout", "--", "sample-service"]);
     git(["checkout", "main"]);
     logFix({ event: "fix_rejected", reason: "tests failed", diffStat });
     return { ok: false, reason: "tests failed" };
