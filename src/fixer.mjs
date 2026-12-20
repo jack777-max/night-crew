@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+/**
+ * The fixer loop: Omega finds drift, Tirion writes the fix, tests decide.
+ *
+ *   node src/fixer.mjs fix-readme-drift
+ *
+ * Creates branch night-fix/readme-drift, hands the sample-service README
+ * drift to Tirion headlessly (`tirion --prompt`), then verifies: the diff
+ * may only touch sample-service/README.md and the sample-service tests must
+ * pass. Only then is the fix committed on the branch. Nothing is merged to
+ * main by the crew; a human merges after the SonarQube gate passes.
+ */
+import { spawnSync } from "node:child_process";
+import { appendFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+
+const ROOT = new URL("..", import.meta.url).pathname;
+const BRANCH = "night-fix/readme-drift";
+const ALLOWED_PATH = "sample-service/README.md";
+
+function run(command, args, options = {}) {
+  const result = spawnSync(command, args, {
+    cwd: ROOT,
+    encoding: "utf8",
+    timeout: options.timeoutMs ?? 120_000,
+    env: { ...process.env, ...options.env },
+  });
+  return { status: result.status, stdout: result.stdout ?? "", stderr: result.stderr ?? "" };
+}
+
+function logFix(event) {
+  mkdirSync(join(ROOT, "runs"), { recursive: true });
+  const line = JSON.stringify({ ts: new Date().toISOString(), ...event });
+  appendFileSync(join(ROOT, "runs", "fixer.jsonl"), `${line}\n`);
+  console.log(line);
+}
+
+function git(args) {
+  return run("git", ["-c", "user.name=night-crew", "-c", "user.email=night-crew@localhost", ...args]);
+}
+
+export function fixReadmeDrift() {
+  const startedAt = new Date().toISOString();
+  logFix({ event: "fix_started", branch: BRANCH, target: ALLOWED_PATH });
+
+  const existing = git(["branch", "--list", BRANCH]).stdout.trim();
+  const checkout = existing ? git(["checkout", BRANCH]) : git(["checkout", "-b", BRANCH]);
+  if (checkout.status !== 0) throw new Error(`checkout failed: ${checkout.stderr}`);
+
+  const prompt =
+    "In sample-service/README.md the run instructions say `npm run demo`, but " +
+    "sample-service/package.json defines the script as `demo:local`, so the documented " +
+    "command fails for a new hire. Fix the README so the documented command matches " +
+    "package.json exactly. Edit only sample-service/README.md. Do not change code, " +
+    "scripts, or dependencies. Keep the rest of the README unchanged.";
+  const tirion = run("tirion", ["--prompt", prompt, "--mode", "build", "--access", "workspace"], {
+    timeoutMs: 45 * 60 * 1000,
+    env: {
+      TIRION_BUILD_PROVIDER_PROFILE: "ollama",
+      TIRION_BUILD_BASE_MODEL: process.env.TIRION_MODEL ?? "qwen2.5-coder:3b",
+    },
+  });
+  logFix({ event: "tirion_finished", status: tirion.status, outputTail: tirion.stdout.slice(-500) });
+
+  const changed = git(["status", "--porcelain"]).stdout
+    .split("\n").filter(Boolean).map((line) => line.slice(3).trim());
+  const disallowed = changed.filter((path) => path !== ALLOWED_PATH);
+  if (disallowed.length > 0) {
+    git(["checkout", "--", "."]);
+    git(["checkout", "main"]);
+    logFix({ event: "fix_rejected", reason: "diff touched disallowed paths", disallowed });
+    return { ok: false, reason: "disallowed paths", disallowed };
+  }
+  if (changed.length === 0) {
+    git(["checkout", "main"]);
+    logFix({ event: "fix_no_change", reason: "Tirion made no edit" });
+    return { ok: false, reason: "no change" };
+  }
+
+  const tests = run("npm", ["test", "--prefix", "sample-service"]);
+  const diffStat = git(["diff", "--stat"]).stdout.trim();
+  if (tests.status !== 0) {
+    git(["checkout", "--", "."]);
+    git(["checkout", "main"]);
+    logFix({ event: "fix_rejected", reason: "tests failed", diffStat });
+    return { ok: false, reason: "tests failed" };
+  }
+
+  git(["add", ALLOWED_PATH]);
+  const commit = git(["commit", "-m", "Fix README drift: documented demo command now matches package.json\n\nWritten by Tirion headlessly, verified by sample-service tests.\nNight Crew fixer loop; merge only after SonarQube gate passes."]);
+  git(["checkout", "main"]);
+  logFix({ event: "fix_committed", branch: BRANCH, diffStat, startedAt, endedAt: new Date().toISOString() });
+  return { ok: commit.status === 0, branch: BRANCH, diffStat };
+}
+
+if (process.argv[2] === "fix-readme-drift") {
+  const result = fixReadmeDrift();
+  console.log(JSON.stringify(result));
+  process.exit(result.ok ? 0 : 1);
+}
