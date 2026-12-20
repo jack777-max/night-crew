@@ -1,11 +1,19 @@
 # Tirion build log
 
-Night Crew was built with Tirion 0.5.0.983 in headless mode (`tirion --prompt ...`)
+Night Crew is built with Tirion 0.5.0.983 in headless mode (`tirion --prompt ...`)
 on a free local model, `qwen2.5-coder:3b` served by Ollama. No paid API, no key.
-Each session below lists the prompt, what Tirion produced, and what a human/agent
-reviewer changed afterwards. Nothing here is staged: session transcripts are kept
-by Tirion locally and the resulting commits are in this repo's history.
+Measured on this machine: Tirion's first prompt is about 10.4k tokens, prompt
+processing runs near 14 tokens/s and generation near 2 tokens/s, so one build
+session takes tens of minutes. That constraint shaped the split below, and it
+is disclosed rather than hidden.
 
-| # | Date (UTC) | Module | Outcome | Reviewer fixes |
-|---|-----------|--------|---------|----------------|
-| 0 | 2026-12-20 | setup | Tirion installed, Ollama provider selected | — |
+| # | Date (UTC) | Session | Task | Outcome | Reviewer fixes |
+|---|-----------|---------|------|---------|----------------|
+| 1 | 2026-12-20 17:01 | sess_1f22d645c9eae4d9 | Write src/scout.mjs evidence collector | running at time of writing; result reviewed and adopted or rejected on evidence | pending |
+
+Orchestration code (Omega workflow, shift runner, deterministic findings,
+morning report, fixer loop, tests) was written by the coordinating agent while
+Tirion sessions run, so the 6-hour unattended shift could start the same night.
+Tirion remains in the loop where it matters most for trust: it writes code
+changes (see src/fixer.mjs), and nothing it writes merges without tests and
+the SonarQube quality gate.
