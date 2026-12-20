@@ -1,12 +1,10 @@
-# sample-service
-
 Small internal service. The night crew audits this folder every shift:
 README commands, scripts, and dependencies must agree.
 
 ## Run it
 
 ```bash
-npm run demo
+npm run demo:local
 npm test
 ```
 
