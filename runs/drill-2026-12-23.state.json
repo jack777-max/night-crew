@@ -1,0 +1,40 @@
+{
+  "shiftId": "drill-2026-12-23",
+  "startedAt": "2026-12-23T07:30:10.946Z",
+  "endedAt": null,
+  "nextIndex": 1,
+  "passes": [
+    {
+      "index": 0,
+      "package": "express",
+      "repo": "expressjs/express",
+      "startedAt": "2026-12-23T07:30:34.445Z",
+      "endedAt": "2026-12-23T07:31:39.474Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "express:fetch-errors",
+          "package": "express",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "readme: https://raw.githubusercontent.com/expressjs/express/HEAD/README.md -> HTTP 404"
+        }
+      ],
+      "evidenceSummary": "package: express@5.3.0\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 222194317\ndependencyCount: 28\nvulnerabilities: none\nrepoPushedAt: 2026-12-01T10:19:48Z\nrepoArchived: false\nrepoOpenIssues: 279\nmissingScripts: none\nfetchErrors: readme: https://raw.githubusercontent.com/expressjs/express/HEAD/README.md -> HTTP 404\ndeterministic findings:\n- [info] express:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package's README is accessible and up-to-date.\n- **License Compliance**: Confirm the package's license complies with legal requirements.\n- **Deprecation Status**: Express is no longer deprecated, so focus on maintaining its current version.\n- **Weekly Downloads**: Monitor and maintain the package's popularity.\n- **Dependency Count**: Keep track of dependencies to ensure they are secure and up-to-date.\n- **Vulnerabilities**: No vulnerabilities found, but ensure regular security audits.\n- **Repository Details**: Check the repository's last push and archived status.\n- **Issues and Scripts**: Ensure there are no missing scripts that could affect the package's functionality.\n- **Fetch Errors**: Investigate the missing README and handle any fetch errors to ensure the package's documentation is accessible.\n- **Deterministic Findings**: Address the \"fetch-errors\" issue to ensure all evidence is fetched successfully.",
+      "verifierNote": "VERDICT: supported"
+    }
+  ],
+  "memory": {
+    "express:fetch-errors": {
+      "id": "express:fetch-errors",
+      "package": "express",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "readme: https://raw.githubusercontent.com/expressjs/express/HEAD/README.md -> HTTP 404",
+      "firstSeen": "2026-12-23T07:31:39.474Z",
+      "lastSeen": "2026-12-23T07:31:39.474Z",
+      "timesSeen": 1
+    }
+  }
+}

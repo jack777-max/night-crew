@@ -1,1 +1,162 @@
-{}
+{
+  "request:deprecated": {
+    "id": "request:deprecated",
+    "package": "request",
+    "severity": "high",
+    "title": "request is deprecated",
+    "detail": "npm deprecation notice: request has been deprecated, see https://github.com/request/request/issues/3142",
+    "firstSeen": "2026-12-20T17:21:58.149Z",
+    "lastSeen": "2026-12-20T17:21:58.149Z",
+    "timesSeen": 1
+  },
+  "request:vuln:GHSA-p8p7-x288-28g6": {
+    "id": "request:vuln:GHSA-p8p7-x288-28g6",
+    "package": "request",
+    "severity": "high",
+    "title": "Known vulnerability GHSA-p8p7-x288-28g6 in request@2.88.2",
+    "detail": "Server-Side Request Forgery in Request",
+    "firstSeen": "2026-12-20T17:21:58.149Z",
+    "lastSeen": "2026-12-20T17:21:58.149Z",
+    "timesSeen": 1
+  },
+  "request:stale-publish": {
+    "id": "request:stale-publish",
+    "package": "request",
+    "severity": "high",
+    "title": "No release in 2504 days",
+    "detail": "Latest version 2.88.2 was published 2020-02-11T16:35:36.122Z. Still downloaded 14,204,973 times a week, so the blast radius is large.",
+    "firstSeen": "2026-12-20T17:21:58.149Z",
+    "lastSeen": "2026-12-20T17:21:58.149Z",
+    "timesSeen": 1
+  },
+  "request:quiet-repo": {
+    "id": "request:quiet-repo",
+    "package": "request",
+    "severity": "medium",
+    "title": "Repository quiet for 858 days",
+    "detail": "Last push to request/request was 2024-08-14T00:09:41Z.",
+    "firstSeen": "2026-12-20T17:21:58.149Z",
+    "lastSeen": "2026-12-20T17:21:58.149Z",
+    "timesSeen": 1
+  },
+  "lodash:fetch-errors": {
+    "id": "lodash:fetch-errors",
+    "package": "lodash",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout",
+    "firstSeen": "2026-12-20T17:54:10.029Z",
+    "lastSeen": "2026-12-20T17:54:10.029Z",
+    "timesSeen": 1
+  },
+  "moment:fetch-errors": {
+    "id": "moment:fetch-errors",
+    "package": "moment",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "osv: fetch failed",
+    "firstSeen": "2026-12-23T01:06:42.367Z",
+    "lastSeen": "2026-12-23T01:06:42.367Z",
+    "timesSeen": 1
+  },
+  "axios:clean": {
+    "id": "axios:clean",
+    "package": "axios",
+    "severity": "info",
+    "title": "axios looks healthy",
+    "detail": "Version 1.23.0, no deprecation, no known vulnerabilities, repo active.",
+    "firstSeen": "2026-12-23T02:25:02.782Z",
+    "lastSeen": "2026-12-23T02:25:02.782Z",
+    "timesSeen": 1
+  },
+  "chalk:fetch-errors": {
+    "id": "chalk:fetch-errors",
+    "package": "chalk",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "github repo: https://api.github.com/repos/chalk/chalk -> HTTP 403 | readme: https://raw.githubusercontent.com/chalk/chalk/HEAD/README.md -> HTTP 404",
+    "firstSeen": "2026-12-23T03:10:48.957Z",
+    "lastSeen": "2026-12-23T03:10:48.957Z",
+    "timesSeen": 1
+  },
+  "commander:fetch-errors": {
+    "id": "commander:fetch-errors",
+    "package": "commander",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "readme: https://raw.githubusercontent.com/tj/commander.js/HEAD/README.md -> HTTP 404",
+    "firstSeen": "2026-12-23T03:56:58.822Z",
+    "lastSeen": "2026-12-23T03:56:58.822Z",
+    "timesSeen": 1
+  },
+  "debug:aging-publish": {
+    "id": "debug:aging-publish",
+    "package": "debug",
+    "severity": "low",
+    "title": "Last release was 465 days ago",
+    "detail": "Latest version 4.4.3 was published 2025-09-13T17:25:19.732Z.",
+    "firstSeen": "2026-12-23T04:28:49.703Z",
+    "lastSeen": "2026-12-23T04:28:49.703Z",
+    "timesSeen": 1
+  },
+  "debug:fetch-errors": {
+    "id": "debug:fetch-errors",
+    "package": "debug",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout",
+    "firstSeen": "2026-12-23T04:28:49.703Z",
+    "lastSeen": "2026-12-23T04:28:49.703Z",
+    "timesSeen": 1
+  },
+  "uuid:clean": {
+    "id": "uuid:clean",
+    "package": "uuid",
+    "severity": "info",
+    "title": "uuid looks healthy",
+    "detail": "Version 14.0.3, no deprecation, no known vulnerabilities, repo active.",
+    "firstSeen": "2026-12-23T04:55:58.521Z",
+    "lastSeen": "2026-12-23T04:55:58.521Z",
+    "timesSeen": 1
+  },
+  "semver:clean": {
+    "id": "semver:clean",
+    "package": "semver",
+    "severity": "info",
+    "title": "semver looks healthy",
+    "detail": "Version 7.8.6, no deprecation, no known vulnerabilities, repo active.",
+    "firstSeen": "2026-12-23T05:26:42.056Z",
+    "lastSeen": "2026-12-23T05:26:42.056Z",
+    "timesSeen": 1
+  },
+  "zod:fetch-errors": {
+    "id": "zod:fetch-errors",
+    "package": "zod",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "github repo: https://api.github.com/repos/colinhacks/zod -> HTTP 403",
+    "firstSeen": "2026-12-23T06:10:43.523Z",
+    "lastSeen": "2026-12-23T06:10:43.523Z",
+    "timesSeen": 1
+  },
+  "node-fetch:stale-publish": {
+    "id": "node-fetch:stale-publish",
+    "package": "node-fetch",
+    "severity": "high",
+    "title": "No release in 1246 days",
+    "detail": "Latest version 3.3.2 was published 2023-07-25T11:50:17.626Z. Still downloaded 321,831,142 times a week, so the blast radius is large.",
+    "firstSeen": "2026-12-23T06:56:18.373Z",
+    "lastSeen": "2026-12-23T06:56:18.373Z",
+    "timesSeen": 1
+  },
+  "@future-agi/omega-core:fetch-errors": {
+    "id": "@future-agi/omega-core:fetch-errors",
+    "package": "@future-agi/omega-core",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout",
+    "firstSeen": "2026-12-23T07:28:13.981Z",
+    "lastSeen": "2026-12-23T07:28:13.981Z",
+    "timesSeen": 1
+  }
+}

@@ -1,0 +1,15 @@
+{"ts":"2026-12-23T07:30:10.950Z","shiftId":"drill-2026-12-23","event":"shift_started","model":"ollama:qwen2.5-coder:3b","watchlistSize":13,"passIntervalMs":1000,"minShiftMs":1000}
+{"ts":"2026-12-23T07:30:10.961Z","shiftId":"drill-2026-12-23","event":"pass_started","index":0,"package":"express","repo":"expressjs/express"}
+{"ts":"2026-12-23T07:30:10.974Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":0,"completed":["input"],"next":["scout"]}
+{"ts":"2026-12-23T07:30:18.403Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":1,"completed":["input","scout"],"next":["analyst"]}
+{"ts":"2026-12-23T07:30:34.430Z","shiftId":"drill-2026-12-23","event":"shift_resumed","passesDone":0,"nextIndex":0}
+{"ts":"2026-12-23T07:30:34.445Z","shiftId":"drill-2026-12-23","event":"pass_started","index":0,"package":"express","repo":"expressjs/express"}
+{"ts":"2026-12-23T07:30:34.459Z","shiftId":"drill-2026-12-23","event":"pass_resuming_from_checkpoint","index":0,"completed":["input","scout"],"next":["analyst"]}
+{"ts":"2026-12-23T07:31:20.004Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":2,"completed":["input","scout","analyst"],"next":["verifier"]}
+{"ts":"2026-12-23T07:31:39.408Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":3,"completed":["input","scout","analyst","verifier"],"next":["record"]}
+{"ts":"2026-12-23T07:31:39.481Z","shiftId":"drill-2026-12-23","event":"pass_recorded","index":0,"package":"express","findings":1,"severities":["info"]}
+{"ts":"2026-12-23T07:31:39.484Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":4,"completed":["input","scout","analyst","verifier","record"],"next":["final"]}
+{"ts":"2026-12-23T07:31:39.488Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"after_superstep","superstep":5,"completed":["input","scout","analyst","verifier","record","final"],"next":[]}
+{"ts":"2026-12-23T07:31:39.491Z","shiftId":"drill-2026-12-23","event":"checkpoint","passIndex":0,"phase":"finished","superstep":5,"completed":["input","scout","analyst","verifier","record","final"],"next":[]}
+{"ts":"2026-12-23T07:31:39.491Z","shiftId":"drill-2026-12-23","event":"pass_finished","index":0,"package":"express","status":"succeeded"}
+{"ts":"2026-12-23T07:31:39.492Z","shiftId":"drill-2026-12-23","event":"sleeping_until_next_pass","waitMs":1000,"nextIndex":1}

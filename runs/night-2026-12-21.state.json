@@ -1,8 +1,8 @@
 {
   "shiftId": "night-2026-12-21",
   "startedAt": "2026-12-20T17:14:29.460Z",
-  "endedAt": null,
-  "nextIndex": 1,
+  "endedAt": "2026-12-23T07:28:14.001Z",
+  "nextIndex": 13,
   "passes": [
     {
       "index": 0,
@@ -13,7 +13,436 @@
       "status": "failed",
       "findings": [],
       "error": "workflow status failed"
+    },
+    {
+      "index": 1,
+      "package": "request",
+      "repo": "request/request",
+      "startedAt": "2026-12-20T17:21:12.461Z",
+      "endedAt": "2026-12-20T17:21:58.149Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "request:deprecated",
+          "package": "request",
+          "severity": "high",
+          "title": "request is deprecated",
+          "detail": "npm deprecation notice: request has been deprecated, see https://github.com/request/request/issues/3142"
+        },
+        {
+          "id": "request:vuln:GHSA-p8p7-x288-28g6",
+          "package": "request",
+          "severity": "high",
+          "title": "Known vulnerability GHSA-p8p7-x288-28g6 in request@2.88.2",
+          "detail": "Server-Side Request Forgery in Request"
+        },
+        {
+          "id": "request:stale-publish",
+          "package": "request",
+          "severity": "high",
+          "title": "No release in 2504 days",
+          "detail": "Latest version 2.88.2 was published 2020-02-11T16:35:36.122Z. Still downloaded 14,204,973 times a week, so the blast radius is large."
+        },
+        {
+          "id": "request:quiet-repo",
+          "package": "request",
+          "severity": "medium",
+          "title": "Repository quiet for 858 days",
+          "detail": "Last push to request/request was 2024-08-14T00:09:41Z."
+        }
+      ],
+      "evidenceSummary": "package: request@2.88.2\ndeprecated: request has been deprecated, see https://github.com/request/request/issues/3142\nlicense: Apache-2.0\nweeklyDownloads: 14204973\ndependencyCount: 20\nvulnerabilities: GHSA-p8p7-x288-28g6\nrepoPushedAt: 2024-08-14T00:09:41Z\nrepoArchived: false\nrepoOpenIssues: 147\nmissingScripts: none\nfetchErrors: none\ndeterministic findings:\n- [high] request:deprecated: request is deprecated\n- [high] request:vuln:GHSA-p8p7-x288-28g6: Known vulnerability GHSA-p8p7-x288-28g6 in request@2.88.2\n- [high] request:stale-publish: No release in 2504 days\n- [medium] request:quiet-repo: Repository quiet for 858 days",
+      "analystNote": "- **Maintainer Focus**: **Deprecation and Vulnerability**: The package is deprecated and has a known vulnerability, which are critical issues for maintaining the package.\n- **First Action**: **Update Dependency**: Update the package to a version that is not deprecated and does not have known vulnerabilities.\n- **Next Steps**: **Audit Dependencies**: Check for other dependencies that might be affected by the deprecation or vulnerability.\n- **Documentation**: **Update Documentation**: Ensure the documentation is updated to reflect the deprecation and any new requirements for users.\n- **Community Engagement**: **Reach Out to Community**: Engage with the community to gather feedback and ensure the update is well-received.\n- **Stability**: **Monitor Stability**: Keep an eye on the package's stability and ensure it remains functional after the update.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 2,
+      "package": "lodash",
+      "repo": "lodash/lodash",
+      "startedAt": "2026-12-20T17:51:58.531Z",
+      "endedAt": "2026-12-20T17:54:10.029Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "lodash:fetch-errors",
+          "package": "lodash",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout"
+        }
+      ],
+      "evidenceSummary": "package: lodash@4.18.1\ndeprecated: no\nlicense: MIT\nweeklyDownloads: unknown\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: 2026-10-01T23:04:09Z\nrepoArchived: false\nrepoOpenIssues: 140\nmissingScripts: none\nfetchErrors: npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout\ndeterministic findings:\n- [info] lodash:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is not deprecated and has a clean license.\n- **Immediate Action**: Investigate the fetch errors to understand why some evidence could not be fetched this pass.\n- **Next Steps**: Clean up the fetch errors and ensure all evidence fields are accurate.\n- **Documentation**: Update the README and manifest to avoid timeouts.\n- **Dependencies**: Check if there are any missing scripts or scripts that need to be added.\n- **Security**: Regularly review vulnerabilities and consider updating lodash to a newer version if necessary.",
+      "verifierNote": "VERDICT: flags\nfetchErrors: Some evidence could not be fetched this pass"
+    },
+    {
+      "index": 3,
+      "package": "moment",
+      "repo": "moment/moment",
+      "startedAt": "2026-12-23T01:05:07.996Z",
+      "endedAt": "2026-12-23T01:06:42.367Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "moment:fetch-errors",
+          "package": "moment",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "osv: fetch failed"
+        }
+      ],
+      "evidenceSummary": "package: moment@2.31.0\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 54458763\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: 2026-10-08T16:26:56Z\nrepoArchived: false\nrepoOpenIssues: 76\nmissingScripts: none\nfetchErrors: osv: fetch failed\ndeterministic findings:\n- [info] moment:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is not deprecated and has a clean license.\n- **First Action**: Investigate the `fetch-errors` evidence to understand why some evidence could not be fetched. This could indicate network issues or server problems.",
+      "verifierNote": "VERDICT: flags\nfetchErrors: osv: fetch failed"
+    },
+    {
+      "index": 4,
+      "package": "axios",
+      "repo": "axios/axios",
+      "startedAt": "2026-12-23T02:24:02.867Z",
+      "endedAt": "2026-12-23T02:25:02.782Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "axios:clean",
+          "package": "axios",
+          "severity": "info",
+          "title": "axios looks healthy",
+          "detail": "Version 1.23.0, no deprecation, no known vulnerabilities, repo active."
+        }
+      ],
+      "evidenceSummary": "package: axios@1.23.0\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 152631067\ndependencyCount: 3\nvulnerabilities: none\nrepoPushedAt: 2026-12-22T20:59:52Z\nrepoArchived: false\nrepoOpenIssues: 175\nmissingScripts: none\nfetchErrors: none\ndeterministic findings:\n- [info] axios:clean: axios looks healthy",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is clean and secure.\n- **First Action**: Review the `axios:clean` evidence field to confirm the package is healthy.\n- **Clean Evidence**: axios:clean: axios looks healthy.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 5,
+      "package": "chalk",
+      "repo": "chalk/chalk",
+      "startedAt": "2026-12-23T03:09:01.302Z",
+      "endedAt": "2026-12-23T03:10:48.957Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "chalk:fetch-errors",
+          "package": "chalk",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "github repo: https://api.github.com/repos/chalk/chalk -> HTTP 403 | readme: https://raw.githubusercontent.com/chalk/chalk/HEAD/README.md -> HTTP 404"
+        }
+      ],
+      "evidenceSummary": "package: chalk@6.0.1\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 699516925\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: unknown\nrepoArchived: false\nrepoOpenIssues: unknown\nmissingScripts: none\nfetchErrors: github repo: https://api.github.com/repos/chalk/chalk -> HTTP 403 | readme: https://raw.githubusercontent.com/chalk/chalk/HEAD/README.md -> HTTP 404\ndeterministic findings:\n- [info] chalk:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package's license is MIT, which is a widely accepted and permissive license.\n- **Weekly Downloads**: High downloads (69,951,6925) indicate the package is in high demand, so prioritize maintaining its functionality and stability.\n- **Dependency Count**: Zero dependencies suggest the package is self-contained, which is beneficial for security and maintainability.\n- **Vulnerabilities**: No vulnerabilities found, which is a positive sign for security.\n- **Repo Status**: The repo is not archived, indicating it is actively maintained.\n- **Fetch Errors**: Some evidence could not be fetched, which should be addressed to ensure the package's metadata is accurate.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 6,
+      "package": "commander",
+      "repo": "tj/commander.js",
+      "startedAt": "2026-12-23T03:55:10.721Z",
+      "endedAt": "2026-12-23T03:56:58.822Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "commander:fetch-errors",
+          "package": "commander",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "readme: https://raw.githubusercontent.com/tj/commander.js/HEAD/README.md -> HTTP 404"
+        }
+      ],
+      "evidenceSummary": "package: commander@15.1.0\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 857042758\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: 2026-12-18T04:02:44Z\nrepoArchived: false\nrepoOpenIssues: 8\nmissingScripts: none\nfetchErrors: readme: https://raw.githubusercontent.com/tj/commander.js/HEAD/README.md -> HTTP 404\ndeterministic findings:\n- [info] commander:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is up-to-date and actively maintained, especially given the recent push date.\n- **License Compliance**: Maintain compliance with the MIT license.\n- **Weekly Downloads**: Consider the high number of weekly downloads, which indicates a strong user base.\n- **Dependency Count**: No dependencies mean minimal risk, but ensure the package is not a dependency of other critical packages.\n- **Vulnerabilities**: No vulnerabilities are present, which is a positive sign.\n- **Repository**: Check the repository for recent activity and issues, especially if the package is archived or has open issues.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 7,
+      "package": "debug",
+      "repo": "debug-js/debug",
+      "startedAt": "2026-12-23T04:26:59.061Z",
+      "endedAt": "2026-12-23T04:28:49.703Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "debug:aging-publish",
+          "package": "debug",
+          "severity": "low",
+          "title": "Last release was 465 days ago",
+          "detail": "Latest version 4.4.3 was published 2025-09-13T17:25:19.732Z."
+        },
+        {
+          "id": "debug:fetch-errors",
+          "package": "debug",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout"
+        }
+      ],
+      "evidenceSummary": "package: debug@4.4.3\ndeprecated: no\nlicense: MIT\nweeklyDownloads: unknown\ndependencyCount: 1\nvulnerabilities: none\nrepoPushedAt: 2026-10-14T15:47:53Z\nrepoArchived: false\nrepoOpenIssues: 103\nmissingScripts: none\nfetchErrors: npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout\ndeterministic findings:\n- [low] debug:aging-publish: Last release was 465 days ago\n- [info] debug:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is still actively maintained and has a clear license.\n- **First Action**: Investigate the `debug:aging-publish` finding, as it indicates the package has not been updated in 465 days.\n- **Next Steps**: \n  - **Update the Package**: Check for any updates or patches that might address the `aging-publish` issue.\n  - **Review Dependencies**: Ensure all dependencies are up-to-date and secure.\n  - **Maintain Documentation**: Update the README and other documentation to reflect the latest changes and usage instructions.\n- **Additional Considerations**: \n  - **Community Engagement**: Check if there are any open issues or pull requests that might need attention.\n  - **Security**: Ensure the package does not have any known vulnerabilities.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 8,
+      "package": "uuid",
+      "repo": "uuidjs/uuid",
+      "startedAt": "2026-12-23T04:54:24.213Z",
+      "endedAt": "2026-12-23T04:55:58.521Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "uuid:clean",
+          "package": "uuid",
+          "severity": "info",
+          "title": "uuid looks healthy",
+          "detail": "Version 14.0.3, no deprecation, no known vulnerabilities, repo active."
+        }
+      ],
+      "evidenceSummary": "package: uuid@14.0.3\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 389880196\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: 2026-12-08T19:40:26Z\nrepoArchived: false\nrepoOpenIssues: 15\nmissingScripts: none\nfetchErrors: none\ndeterministic findings:\n- [info] uuid:clean: uuid looks healthy",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is clean and up-to-date.\n- **First Action**: Update to the latest version (17.0.3) to benefit from security patches and improvements.\n- **Clean Status**: uuid:clean: uuid looks healthy.\n- **Dependencies**: No dependencies, so no need to audit them.\n- **Vulnerabilities**: None, so no need to address them.\n- **Updates**: Upgrade to 17.0.3 to maintain security and performance.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 9,
+      "package": "semver",
+      "repo": "npm/node-semver",
+      "startedAt": "2026-12-23T05:25:00.903Z",
+      "endedAt": "2026-12-23T05:26:42.056Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "semver:clean",
+          "package": "semver",
+          "severity": "info",
+          "title": "semver looks healthy",
+          "detail": "Version 7.8.6, no deprecation, no known vulnerabilities, repo active."
+        }
+      ],
+      "evidenceSummary": "package: semver@7.8.6\ndeprecated: no\nlicense: ISC\nweeklyDownloads: 1274304343\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: 2026-12-18T17:42:29Z\nrepoArchived: false\nrepoOpenIssues: 105\nmissingScripts: none\nfetchErrors: none\ndeterministic findings:\n- [info] semver:clean: semver looks healthy",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is clean and actively maintained.\n- **First Action**: Review the `deterministic findings` for any issues or improvements.\n- **Clean Package**: Confirm `semver:clean` indicates the package is healthy.\n- **Dependencies**: Check if there are any dependencies that need attention.\n- **Issues**: Investigate the 105 open issues to ensure they are addressed.\n- **Archived Repository**: Confirm the repository is not archived, as this could affect updates and support.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 10,
+      "package": "zod",
+      "repo": "colinhacks/zod",
+      "startedAt": "2026-12-23T06:09:00.185Z",
+      "endedAt": "2026-12-23T06:10:43.523Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "zod:fetch-errors",
+          "package": "zod",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "github repo: https://api.github.com/repos/colinhacks/zod -> HTTP 403"
+        }
+      ],
+      "evidenceSummary": "package: zod@4.6.7\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 508750918\ndependencyCount: 0\nvulnerabilities: none\nrepoPushedAt: unknown\nrepoArchived: false\nrepoOpenIssues: unknown\nmissingScripts: none\nfetchErrors: github repo: https://api.github.com/repos/colinhacks/zod -> HTTP 403\ndeterministic findings:\n- [info] zod:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Address the fetch errors first.\n- **Fetch Errors**: Investigate the GitHub API rate limit or permissions issue.\n- **Dependencies**: No dependencies, so focus on security and license compliance.\n- **License**: MIT license is clean, no need for updates.\n- **Downloads**: High weekly downloads, consider performance and caching strategies.\n- **Vulnerabilities**: No vulnerabilities, maintain the current version.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 11,
+      "package": "node-fetch",
+      "repo": "node-fetch/node-fetch",
+      "startedAt": "2026-12-23T06:54:24.478Z",
+      "endedAt": "2026-12-23T06:56:18.373Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "node-fetch:stale-publish",
+          "package": "node-fetch",
+          "severity": "high",
+          "title": "No release in 1246 days",
+          "detail": "Latest version 3.3.2 was published 2023-07-25T11:50:17.626Z. Still downloaded 321,831,142 times a week, so the blast radius is large."
+        }
+      ],
+      "evidenceSummary": "package: node-fetch@3.3.2\ndeprecated: no\nlicense: MIT\nweeklyDownloads: 321831142\ndependencyCount: 3\nvulnerabilities: none\nrepoPushedAt: 2026-05-12T09:33:16Z\nrepoArchived: false\nrepoOpenIssues: 263\nmissingScripts: none\nfetchErrors: none\ndeterministic findings:\n- [high] node-fetch:stale-publish: No release in 1246 days",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is actively maintained and has a clear roadmap.\n- **First Action**: Address the \"stale-publish\" vulnerability by releasing a new version within the next 1246 days.\n- **Package Health**: The package is clean, with no deprecated fields, MIT license, and no vulnerabilities.\n- **Community Engagement**: Monitor the repository for open issues and consider contributing to the project.\n- **Dependencies**: Review the 3 dependencies to ensure they are up-to-date and secure.\n- **Documentation**: Ensure the package has comprehensive documentation and examples to help users.",
+      "verifierNote": "VERDICT: supported"
+    },
+    {
+      "index": 12,
+      "package": "@future-agi/omega-core",
+      "repo": "future-agi/omega",
+      "startedAt": "2026-12-23T07:26:18.538Z",
+      "endedAt": "2026-12-23T07:28:13.981Z",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "@future-agi/omega-core:fetch-errors",
+          "package": "@future-agi/omega-core",
+          "severity": "info",
+          "title": "Some evidence could not be fetched this pass",
+          "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout"
+        }
+      ],
+      "evidenceSummary": "package: @future-agi/omega-core@1.9.0\ndeprecated: no\nlicense: Apache-2.0\nweeklyDownloads: unknown\ndependencyCount: 1\nvulnerabilities: none\nrepoPushedAt: 2026-12-23T07:22:37Z\nrepoArchived: false\nrepoOpenIssues: 98\nmissingScripts: none\nfetchErrors: npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout\ndeterministic findings:\n- [info] @future-agi/omega-core:fetch-errors: Some evidence could not be fetched this pass",
+      "analystNote": "- **Maintainer Focus**: Ensure the package is not deprecated, as it indicates it is still actively maintained.\n- **License Compliance**: Verify that the package uses an open-source license like Apache-2.0, which is important for community contributions and legal compliance.\n- **Dependencies**: Check the dependency count to ensure it is manageable and does not introduce unnecessary complexity.\n- **Vulnerabilities**: Since there are no vulnerabilities, focus on maintaining the package's security by keeping it up-to-date with the latest security patches.\n- **Repository Health**: Monitor the repository's activity, including push date, archived status, and open issues, to ensure it is actively maintained.\n- **Fetch Errors**: Address the fetch errors by checking network connectivity and ensuring that the package is accessible.",
+      "verifierNote": "VERDICT: supported"
     }
   ],
-  "memory": {}
+  "memory": {
+    "request:deprecated": {
+      "id": "request:deprecated",
+      "package": "request",
+      "severity": "high",
+      "title": "request is deprecated",
+      "detail": "npm deprecation notice: request has been deprecated, see https://github.com/request/request/issues/3142",
+      "firstSeen": "2026-12-20T17:21:58.149Z",
+      "lastSeen": "2026-12-20T17:21:58.149Z",
+      "timesSeen": 1
+    },
+    "request:vuln:GHSA-p8p7-x288-28g6": {
+      "id": "request:vuln:GHSA-p8p7-x288-28g6",
+      "package": "request",
+      "severity": "high",
+      "title": "Known vulnerability GHSA-p8p7-x288-28g6 in request@2.88.2",
+      "detail": "Server-Side Request Forgery in Request",
+      "firstSeen": "2026-12-20T17:21:58.149Z",
+      "lastSeen": "2026-12-20T17:21:58.149Z",
+      "timesSeen": 1
+    },
+    "request:stale-publish": {
+      "id": "request:stale-publish",
+      "package": "request",
+      "severity": "high",
+      "title": "No release in 2504 days",
+      "detail": "Latest version 2.88.2 was published 2020-02-11T16:35:36.122Z. Still downloaded 14,204,973 times a week, so the blast radius is large.",
+      "firstSeen": "2026-12-20T17:21:58.149Z",
+      "lastSeen": "2026-12-20T17:21:58.149Z",
+      "timesSeen": 1
+    },
+    "request:quiet-repo": {
+      "id": "request:quiet-repo",
+      "package": "request",
+      "severity": "medium",
+      "title": "Repository quiet for 858 days",
+      "detail": "Last push to request/request was 2024-08-14T00:09:41Z.",
+      "firstSeen": "2026-12-20T17:21:58.149Z",
+      "lastSeen": "2026-12-20T17:21:58.149Z",
+      "timesSeen": 1
+    },
+    "lodash:fetch-errors": {
+      "id": "lodash:fetch-errors",
+      "package": "lodash",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout",
+      "firstSeen": "2026-12-20T17:54:10.029Z",
+      "lastSeen": "2026-12-20T17:54:10.029Z",
+      "timesSeen": 1
+    },
+    "moment:fetch-errors": {
+      "id": "moment:fetch-errors",
+      "package": "moment",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "osv: fetch failed",
+      "firstSeen": "2026-12-23T01:06:42.367Z",
+      "lastSeen": "2026-12-23T01:06:42.367Z",
+      "timesSeen": 1
+    },
+    "axios:clean": {
+      "id": "axios:clean",
+      "package": "axios",
+      "severity": "info",
+      "title": "axios looks healthy",
+      "detail": "Version 1.23.0, no deprecation, no known vulnerabilities, repo active.",
+      "firstSeen": "2026-12-23T02:25:02.782Z",
+      "lastSeen": "2026-12-23T02:25:02.782Z",
+      "timesSeen": 1
+    },
+    "chalk:fetch-errors": {
+      "id": "chalk:fetch-errors",
+      "package": "chalk",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "github repo: https://api.github.com/repos/chalk/chalk -> HTTP 403 | readme: https://raw.githubusercontent.com/chalk/chalk/HEAD/README.md -> HTTP 404",
+      "firstSeen": "2026-12-23T03:10:48.957Z",
+      "lastSeen": "2026-12-23T03:10:48.957Z",
+      "timesSeen": 1
+    },
+    "commander:fetch-errors": {
+      "id": "commander:fetch-errors",
+      "package": "commander",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "readme: https://raw.githubusercontent.com/tj/commander.js/HEAD/README.md -> HTTP 404",
+      "firstSeen": "2026-12-23T03:56:58.822Z",
+      "lastSeen": "2026-12-23T03:56:58.822Z",
+      "timesSeen": 1
+    },
+    "debug:aging-publish": {
+      "id": "debug:aging-publish",
+      "package": "debug",
+      "severity": "low",
+      "title": "Last release was 465 days ago",
+      "detail": "Latest version 4.4.3 was published 2025-09-13T17:25:19.732Z.",
+      "firstSeen": "2026-12-23T04:28:49.703Z",
+      "lastSeen": "2026-12-23T04:28:49.703Z",
+      "timesSeen": 1
+    },
+    "debug:fetch-errors": {
+      "id": "debug:fetch-errors",
+      "package": "debug",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout",
+      "firstSeen": "2026-12-23T04:28:49.703Z",
+      "lastSeen": "2026-12-23T04:28:49.703Z",
+      "timesSeen": 1
+    },
+    "uuid:clean": {
+      "id": "uuid:clean",
+      "package": "uuid",
+      "severity": "info",
+      "title": "uuid looks healthy",
+      "detail": "Version 14.0.3, no deprecation, no known vulnerabilities, repo active.",
+      "firstSeen": "2026-12-23T04:55:58.521Z",
+      "lastSeen": "2026-12-23T04:55:58.521Z",
+      "timesSeen": 1
+    },
+    "semver:clean": {
+      "id": "semver:clean",
+      "package": "semver",
+      "severity": "info",
+      "title": "semver looks healthy",
+      "detail": "Version 7.8.6, no deprecation, no known vulnerabilities, repo active.",
+      "firstSeen": "2026-12-23T05:26:42.056Z",
+      "lastSeen": "2026-12-23T05:26:42.056Z",
+      "timesSeen": 1
+    },
+    "zod:fetch-errors": {
+      "id": "zod:fetch-errors",
+      "package": "zod",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "github repo: https://api.github.com/repos/colinhacks/zod -> HTTP 403",
+      "firstSeen": "2026-12-23T06:10:43.523Z",
+      "lastSeen": "2026-12-23T06:10:43.523Z",
+      "timesSeen": 1
+    },
+    "node-fetch:stale-publish": {
+      "id": "node-fetch:stale-publish",
+      "package": "node-fetch",
+      "severity": "high",
+      "title": "No release in 1246 days",
+      "detail": "Latest version 3.3.2 was published 2023-07-25T11:50:17.626Z. Still downloaded 321,831,142 times a week, so the blast radius is large.",
+      "firstSeen": "2026-12-23T06:56:18.373Z",
+      "lastSeen": "2026-12-23T06:56:18.373Z",
+      "timesSeen": 1
+    },
+    "@future-agi/omega-core:fetch-errors": {
+      "id": "@future-agi/omega-core:fetch-errors",
+      "package": "@future-agi/omega-core",
+      "severity": "info",
+      "title": "Some evidence could not be fetched this pass",
+      "detail": "npm downloads: The operation was aborted due to timeout | readme: The operation was aborted due to timeout | manifest: The operation was aborted due to timeout",
+      "firstSeen": "2026-12-23T07:28:13.981Z",
+      "lastSeen": "2026-12-23T07:28:13.981Z",
+      "timesSeen": 1
+    }
+  }
 }

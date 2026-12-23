@@ -1,0 +1,12 @@
+{
+  "express:fetch-errors": {
+    "id": "express:fetch-errors",
+    "package": "express",
+    "severity": "info",
+    "title": "Some evidence could not be fetched this pass",
+    "detail": "readme: https://raw.githubusercontent.com/expressjs/express/HEAD/README.md -> HTTP 404",
+    "firstSeen": "2026-12-23T07:31:39.474Z",
+    "lastSeen": "2026-12-23T07:31:39.474Z",
+    "timesSeen": 1
+  }
+}

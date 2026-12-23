@@ -59,13 +59,26 @@ Outputs land in `runs/`: `<shiftId>.jsonl` (event log), `<shiftId>.morning-repor
 SonarQube Cloud project: _link added after import_. The `main` branch must pass the
 event quality gate; see the badge/link in the submission.
 
+## The submitted run
+
+Shift `night-2026-12-21` covered all 13 watchlist packages: 12 passes succeeded,
+pass 0 (express) failed on a workflow timeout before the timeout fix. It started
+2026-12-20 17:14 UTC, the host died after pass 2, and the shift was resumed from
+Omega checkpoints on 2026-12-23 (01:05 to 07:28 UTC) until `shift_completed`.
+Every resume, failure and checkpoint is in `runs/night-2026-12-21.jsonl` with real
+timestamps; nothing was backdated. The morning report is
+`runs/night-2026-12-21.morning-report.md`: 16 distinct findings, topped by the
+deprecated and vulnerable `request` package. A separate pull-the-plug drill
+(kill -9 mid-pass, resume from checkpoint) is logged in `docs/pull-the-plug.md`.
+
 ## How this was built (honesty note)
 
-Modules were written with Tirion in headless sessions on the free local model
-(`qwen2.5-coder:3b` via Ollama); session prompts and outcomes are logged in
-`docs/tirion-sessions.md`. Orchestration, review, and fixes where the small model fell
-short are disclosed there too. The 6-hour run log in `runs/` is the real unattended run:
-real timestamps, real API responses, no staged data.
+Tirion was the build tool, in headless sessions on the free local model
+(`qwen2.5-coder:3b` via Ollama); session prompts and outcomes, including rejected
+drafts, are logged in `docs/tirion-sessions.md`. A coordinating AI agent (Muse)
+orchestrated, reviewed and fixed where the small local model fell short, disclosed
+in the same log. The run log in `runs/` is the real run: real timestamps, real API
+responses, no staged data.
 
 ## License
 
