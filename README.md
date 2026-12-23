@@ -56,8 +56,8 @@ Outputs land in `runs/`: `<shiftId>.jsonl` (event log), `<shiftId>.morning-repor
 
 ## Quality gate
 
-SonarQube Cloud project: _link added after import_. The `main` branch must pass the
-event quality gate; see the badge/link in the submission.
+SonarQube Cloud project: https://sonarcloud.io/summary/overall?id=jack777-max_night-crew&branch=main
+(public project, automatic analysis on `main`, event quality gate Sonar way).
 
 ## The submitted run
 
