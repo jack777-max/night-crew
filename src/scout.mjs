@@ -22,7 +22,7 @@ async function fetchText(url) {
 export function readmeScriptNames(readme) {
   const names = new Set();
   for (const match of readme.matchAll(/npm run ([A-Za-z0-9:_-]+)/g)) names.add(match[1]);
-  return [...names].sort();
+  return [...names].sort((a, b) => a.localeCompare(b));
 }
 
 function severityOf(vuln) {
@@ -128,7 +128,7 @@ export async function collectEvidence(entry) {
 
   try {
     const manifest = await fetchJson(`https://raw.githubusercontent.com/${repo}/HEAD/package.json`);
-    evidence.manifestScripts = Object.keys(manifest.scripts ?? {}).sort();
+    evidence.manifestScripts = Object.keys(manifest.scripts ?? {}).sort((a, b) => a.localeCompare(b));
   } catch (error) {
     errors.push(`manifest: ${error.message}`);
   }
